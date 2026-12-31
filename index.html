@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para Pauli</title>
+<meta name="description" content="12+1 fotos y 14 canciones.">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#93241a">
+<meta property="og:title" content="Para Pauli">
+<meta property="og:description" content="12+1 fotos y 14 canciones. Súbele el volumen.">
+<meta property="og:url" content="https://fruzciant.github.io/para-pauli/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://fruzciant.github.io/para-pauli/portada.jpg">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<main>
+  <section class="viaje" id="viaje" aria-label="Nuestras fotos">
+    <div class="viaje-pin">
+      <ol class="fotos" id="fotos"></ol>
+
+      <div class="portada" id="portada">
+        <h1>Pauli</h1>
+        <p class="portada-sub">Mi amor, aquí estamos tú y yo en 12+1 fotos y 14 canciones.</p>
+        <div class="portada-accion">
+          <button class="btn" id="entrar" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Dale play
+          </button>
+          <span>Súbele el volumen</span>
+        </div>
+      </div>
+
+      <p class="cuenta" id="cuenta" aria-hidden="true"></p>
+    </div>
+  </section>
+
+  <section class="canciones" id="canciones" aria-labelledby="t-canciones">
+    <h2 id="t-canciones">Nuestras canciones</h2>
+    <div class="lados">
+      <div><h3>Lado A</h3><ol id="lado-a"></ol></div>
+      <div><h3>Lado B</h3><ol id="lado-b" start="8"></ol></div>
+    </div>
+  </section>
+
+  <section class="carta" id="carta" aria-labelledby="t-carta">
+    <svg class="candado" id="candado" viewBox="0 0 200 240" role="img" aria-label="Un candado con las letras P y D que se cierra">
+      <path class="arco" id="arco" d="M56 128V74a44 44 0 0 1 88 0v54" />
+      <rect class="cuerpo" x="26" y="112" width="148" height="116" rx="20" />
+      <text x="100" y="188" text-anchor="middle">P+D</text>
+    </svg>
+    <div class="carta-texto">
+      <h2 id="t-carta">Y las que faltan</h2>
+      <p>Mi amor, te hice esto un 31 de diciembre para cerrar el año contigo. Pero es para cualquier día: un martes, un 18, cuando quieras acordarte de nosotros.</p>
+      <p>Cada vez que entres va a sonar una canción distinta.</p>
+      <p class="firma">Te amo.<br>Daniel</p>
+      <div id="chip-final"></div>
+    </div>
+    <button class="volver" id="volver" type="button">Volver al principio</button>
+  </section>
+</main>
+
+<aside class="dock" id="dock" aria-label="Reproductor">
+  <div class="hoja" id="hoja" inert>
+    <div class="pantalla" id="pantalla"></div>
+    <ol class="hoja-lista" id="hoja-lista"></ol>
+  </div>
+  <div class="barra">
+    <div class="hueco" id="hueco"></div>
+    <button class="ahora" id="ahora" type="button" aria-expanded="false" aria-controls="hoja">
+      <strong id="ahora-t"></strong><span id="ahora-a"></span>
+    </button>
+    <button class="ic" id="b-play" type="button" aria-label="Reproducir">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l13-7.5z"/><path class="i-pausa" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+    </button>
+    <button class="ic" id="b-sig" type="button" aria-label="Siguiente canción">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l10-7zM16 5h3v14h-3z"/></svg>
+    </button>
+    <button class="ic" id="b-lista" type="button" aria-label="Elegir canción" aria-expanded="false" aria-controls="hoja">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2.2H4zM4 11h16v2.2H4zM4 16h10v2.2H4z"/></svg>
+    </button>
+  </div>
+  <div class="video" id="video"><div id="yt"></div></div>
+</aside>
+
+<noscript><p style="padding:2rem">Pauli, activa JavaScript en el navegador para ver las fotos y oír las canciones.</p></noscript>
+<script src="lib/lenis.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
