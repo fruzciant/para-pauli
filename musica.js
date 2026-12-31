@@ -16,7 +16,7 @@ export function crearMusica(canciones, ui) {
   const ultima = leer();
   let cola = ultima === null ? [...todas] : barajar(todas.filter((i) => i !== ultima));
   let actual = cola.shift();
-  let yt = null, listo = false, arranco = false, quiere = true, respaldo = false, fallos = 0, reloj = 0;
+  let yt = null, listo = false, arranco = false, quiere = true, respaldo = false, fallos = 0, reloj = 0, previo = null;
 
   ui.cambio(actual);
 
@@ -28,7 +28,9 @@ export function crearMusica(canciones, ui) {
     reloj = setTimeout(() => {
       if (!yt || !quiere) return;
       const e = yt.getPlayerState?.();
-      if (e !== 1 && e !== 3) ui.aviso('Toca el video');
+      if (e === 1 || e === 3) return;
+      // Con música ya andando, un -1 largo es un anuncio de YouTube; si nunca sonó, el navegador lo frenó.
+      ui.aviso(e === -1 && arranco ? 'Anuncio, ya viene' : 'Toca el video');
     }, 5000);
   }
   function sonar() {
@@ -61,8 +63,11 @@ export function crearMusica(canciones, ui) {
         onStateChange({ data }) {
           ui.estado(data === 1 || data === 3);
           if (data === 1) { arranco = true; fallos = 0; clearTimeout(reloj); guardar(actual); ui.cambio(actual); }
+          if (data === -1 && previo === 3 && arranco && quiere) ui.aviso('Anuncio, ya viene');
+          previo = data;
           if (data === 0) siguiente();
         },
+        onAutoplayBlocked() { if (arranco) ui.aviso('Toca el video'); },
         onError() {
           if (!respaldo) { respaldo = true; yt.loadVideoById(id()); return; }
           if (++fallos < canciones.length) siguiente();
