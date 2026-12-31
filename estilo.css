@@ -94,6 +94,7 @@ svg { fill: currentColor; }
 .ahora strong, .ahora span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ahora strong { font-weight: 650; font-size: .95rem; }
 .ahora span { font-size: .8rem; opacity: .82; }
+.con-aviso span { white-space: normal; line-height: 1.15; color: var(--oro); opacity: 1; }
 .ic { flex: none; width: 44px; height: 48px; display: grid; place-items: center; }
 .ic svg { width: 22px; }
 .i-pausa, .sonando .i-play { display: none; }

@@ -30,7 +30,7 @@ export function crearMusica(canciones, ui) {
       const e = yt.getPlayerState?.();
       if (e === 1 || e === 3) return;
       // Con música ya andando, un -1 largo es un anuncio de YouTube; si nunca sonó, el navegador lo frenó.
-      ui.aviso(e === -1 && arranco ? 'Anuncio, ya viene' : 'Toca el video');
+      ui.aviso(e === -1 && arranco ? 'Anuncio. Toca aquí para omitirlo' : 'Toca el video');
     }, 5000);
   }
   function sonar() {
@@ -63,7 +63,7 @@ export function crearMusica(canciones, ui) {
         onStateChange({ data }) {
           ui.estado(data === 1 || data === 3);
           if (data === 1) { arranco = true; fallos = 0; clearTimeout(reloj); guardar(actual); ui.cambio(actual); }
-          if (data === -1 && previo === 3 && arranco && quiere) ui.aviso('Anuncio, ya viene');
+          if (data === -1 && previo === 3 && arranco && quiere) ui.aviso('Anuncio. Toca aquí para omitirlo');
           previo = data;
           if (data === 0) siguiente();
         },

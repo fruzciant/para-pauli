@@ -196,6 +196,7 @@ const musica = crearMusica(CANCIONES, {
   cambio(i) {
     $('#ahora-t').textContent = CANCIONES[i].t;
     $('#ahora-a').textContent = CANCIONES[i].a;
+    $('#ahora').classList.remove('con-aviso');
     document.querySelectorAll('[data-cancion]').forEach((b) => {
       const si = Number(b.dataset.cancion) === i;
       b.classList.toggle('es-actual', si);
@@ -206,7 +207,7 @@ const musica = crearMusica(CANCIONES, {
     document.body.classList.toggle('sonando', sonando);
     $('#b-play').setAttribute('aria-label', sonando ? 'Pausar' : 'Reproducir');
   },
-  aviso(texto) { $('#ahora-a').textContent = texto; },
+  aviso(texto) { $('#ahora-a').textContent = texto; $('#ahora').classList.add('con-aviso'); },
 });
 
 document.addEventListener('click', (ev) => {
